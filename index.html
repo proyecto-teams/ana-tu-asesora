@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana · Tu Asesora | Coberturas Médicas</title>
+
+  <!-- Tipografía Inter para lectura limpia y moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuración de colores y tipografía personalizada de marca
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              deep: '#0c3b36',
+              dark: '#082926',
+              accent: '#10b981',
+              mint: '#34d399',
+              surface: '#f4f5f6',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Textura sutil de red / globo sobre fondo verde azulado profundo para la portada */
+    .hero-globe-bg {
+      background-color: #0b3a35;
+      background-image:
+        radial-gradient(circle at 75% 28%, rgba(52, 211, 153, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 28px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.025) 0px,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+    }
+
+    /* Anillos decorativos suaves en el fondo de la portada */
+    .globe-rings {
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 24%, rgba(255, 255, 255, 0.045) 24.4%, transparent 25%),
+        radial-gradient(circle at 50% 50%, transparent 42%, rgba(255, 255, 255, 0.045) 42.4%, transparent 43%),
+        radial-gradient(circle at 50% 50%, transparent 60%, rgba(255, 255, 255, 0.045) 60.4%, transparent 61%);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Encabezado principal sticky con navegación sencilla y acceso rápido a WhatsApp -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Marca de la asesora -->
+      <a href="#inicio" class="flex items-center gap-2.5 min-w-0 group">
+        <span class="w-9 h-9 rounded-xl bg-brand-deep text-emerald-300 flex items-center justify-center font-bold text-sm shrink-0 shadow-xs group-hover:bg-brand-dark transition-colors">
+          AT
+        </span>
+        <div class="truncate">
+          <p class="font-bold text-slate-900 text-sm sm:text-base leading-tight truncate">
+            Ana · Tu Asesora
+          </p>
+          <p class="text-[11px] sm:text-xs text-emerald-700 font-medium leading-tight truncate">
+            Asesoramiento en Salud
+          </p>
+        </div>
+      </a>
+
+      <!-- Navegación en escritorio -->
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#inicio" class="hover:text-brand-deep transition-colors py-2">Inicio</a>
+        <a href="#coberturas" class="hover:text-brand-deep transition-colors py-2">Coberturas</a>
+        <a href="#cotizador" class="hover:text-brand-deep transition-colors py-2">Cotizador Rápido</a>
+        <a href="#clinicas" class="hover:text-brand-deep transition-colors py-2">Clínicas</a>
+        <a href="#contacto" class="hover:text-brand-deep transition-colors py-2">Contacto</a>
+      </nav>
+
+      <!-- Acceso rápido a WhatsApp + botón de menú móvil -->
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20quisiera%20consultar%20por%20planes%20de%20medicina%20prepaga."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-mensaje="Hola Ana, quisiera consultar por planes de medicina prepaga."
+          class="wa-link inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2.5 shadow-xs transition-all"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.84 11.84 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.44-4.43 9.88-9.87 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+          </svg>
+          <span>WhatsApp</span>
+        </a>
+
+        <button
+          id="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir o cerrar menú de navegación"
+          class="md:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition-colors"
+        >
+          <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="md:hidden hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1">
+      <a href="#inicio" class="mobile-nav-link block rounded-xl px-3.5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Inicio</a>
+      <a href="#coberturas" class="mobile-nav-link block rounded-xl px-3.5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Coberturas</a>
+      <a href="#cotizador" class="mobile-nav-link block rounded-xl px-3.5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Cotizador Rápido</a>
+      <a href="#clinicas" class="mobile-nav-link block rounded-xl px-3.5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Clínicas</a>
+      <a href="#contacto" class="mobile-nav-link block rounded-xl px-3.5 py-3 text-sm font-medium text-slate-700 hover:bg-slate-50">Contacto</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada Hero con fondo verde azulado profundo -->
+    <section id="inicio" class="hero-globe-bg relative overflow-hidden text-white">
+      <div class="globe-rings pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
+        <p class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-emerald-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Ana · Tu Asesora
+        </p>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight max-w-3xl mx-auto">
+          Encontrá tu cobertura médica con atención clara y directa
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-emerald-50/90 leading-relaxed max-w-2xl mx-auto">
+          Asesoramiento personalizado en medicina prepaga para elegir el plan ideal para vos o tu familia, sin vueltas ni letra chica.
+        </p>
+
+        <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20quiero%20asesoramiento%20para%20elegir%20una%20cobertura%20m%C3%A9dica."
+            target="_blank"
+            rel="noopener noreferrer"
+            data-wa-mensaje="Hola Ana, quiero asesoramiento para elegir una cobertura médica."
+            class="wa-link w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 font-bold text-base px-7 py-4 shadow-lg shadow-emerald-950/30 transition-all"
+          >
+            <span>¡Hablá con Ana por WhatsApp!</span>
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a
+            href="#cotizador"
+            class="w-full sm:w-auto inline-flex items-center justify-center rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-base px-6 py-4 transition-all"
+          >
+            Armar consulta rápida
+          </a>
+        </div>
+
+        <p class="mt-5 text-xs sm:text-sm text-emerald-100/75">
+          Respuesta directa al <strong class="font-semibold text-white">11 2181-8649</strong> · Planes individuales, familiares, monotributo y relación de dependencia.
+        </p>
+      </div>
+    </section>
+
+    <!-- Sección de coberturas / prepagas con las que se trabaja -->
+    <section id="coberturas" class="py-14 sm:py-20 bg-brand-surface border-b border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">
+            Coberturas y Prepagas
+          </p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Opciones claras según lo que necesitás
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600">
+            Comparamos alternativas de Avalian, SanCor Salud, Prevención Salud y Docto Red para encontrar la mejor relación entre cartilla y cuota.
+          </p>
+        </div>
+
+        <!-- Grilla de prepagas seleccionadas (Avalian, SanCor Salud, Prevención Salud y Docto Red) -->
+        <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <!-- Avalian -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between hover:border-emerald-300 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-lg font-extrabold tracking-tight text-emerald-700">avalian</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full">Cobertura Médica</span>
+              </div>
+              <p class="mt-2.5 text-sm text-slate-600">
+                Planes equilibrados con amplia presencia nacional y opciones adaptadas a cada etapa.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20me%20interesa%20cotizar%20planes%20de%20Avalian."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-mensaje="Hola Ana, me interesa cotizar planes de Avalian."
+              class="wa-link mt-4 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              Consultar planes Avalian →
+            </a>
+          </div>
+
+          <!-- SanCor Salud -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between hover:border-emerald-300 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-lg font-extrabold tracking-tight text-blue-800">SanCor Salud</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-blue-900 bg-blue-50 px-2.5 py-1 rounded-full">Medicina Privada</span>
+              </div>
+              <p class="mt-2.5 text-sm text-slate-600">
+                Amplia variedad de planes individuales y familiares con respaldo y trayectoria en todo el país.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20me%20interesa%20cotizar%20planes%20de%20SanCor%20Salud."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-mensaje="Hola Ana, me interesa cotizar planes de SanCor Salud."
+              class="wa-link mt-4 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              Consultar planes SanCor Salud →
+            </a>
+          </div>
+
+          <!-- Prevención Salud -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between hover:border-emerald-300 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-lg font-extrabold tracking-tight text-pink-600">Prevención Salud</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-pink-800 bg-pink-50 px-2.5 py-1 rounded-full">Cobertura Médica</span>
+              </div>
+              <p class="mt-2.5 text-sm text-slate-600">
+                Planes orientados a la prevención, cuidado familiar y acceso a centros de salud de prestigio.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20me%20interesa%20cotizar%20planes%20de%20Prevenci%C3%B3n%20Salud."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-mensaje="Hola Ana, me interesa cotizar planes de Prevención Salud."
+              class="wa-link mt-4 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              Consultar planes Prevención Salud →
+            </a>
+          </div>
+
+          <!-- Docto Red -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-2xs flex flex-col justify-between hover:border-emerald-300 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-lg font-extrabold tracking-tight text-indigo-800">Docto Red</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-900 bg-indigo-50 px-2.5 py-1 rounded-full">Medicina Privada</span>
+              </div>
+              <p class="mt-2.5 text-sm text-slate-600">
+                Soluciones prácticas de salud privada con atención cercana y planes accesibles.
+              </p>
+            </div>
+            <a
+              href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20me%20interesa%20cotizar%20planes%20de%20Docto%20Red."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-mensaje="Hola Ana, me interesa cotizar planes de Docto Red."
+              class="wa-link mt-4 inline-flex items-center text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              Consultar planes Docto Red →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque interactivo de pre-cotización rápida por WhatsApp -->
+    <section id="cotizador" class="py-14 sm:py-20 bg-white border-b border-slate-200/70">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <div class="bg-slate-50 border border-slate-200/90 rounded-3xl p-6 sm:p-10 shadow-2xs">
+          <div class="text-center">
+            <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">
+              Cotización Personalizada
+            </p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Armá tu consulta en 20 segundos
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600">
+              Completá estos datos básicos y enviá el mensaje listo por WhatsApp para recibir opciones a tu medida.
+            </p>
+          </div>
+
+          <form id="quote-form" class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="q-tipo" class="block text-xs font-semibold text-slate-700 mb-1.5">Tipo de cobertura</label>
+              <select id="q-tipo" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none">
+                <option value="Individual">Individual</option>
+                <option value="Pareja / Matrimonio">Pareja / Matrimonio</option>
+                <option value="Grupo Familiar">Grupo Familiar</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="q-modalidad" class="block text-xs font-semibold text-slate-700 mb-1.5">Modalidad de ingreso</label>
+              <select id="q-modalidad" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none">
+                <option value="Relación de dependencia (derivación de aportes)">Relación de dependencia (aportes)</option>
+                <option value="Monotributo">Monotributo</option>
+                <option value="Particular / Directo">Particular / Directo</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="q-edades" class="block text-xs font-semibold text-slate-700 mb-1.5">Edad o edades del grupo</label>
+              <input
+                id="q-edades"
+                type="text"
+                placeholder="Ej: 32 años, o 35, 33 y 4 años"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="q-zona" class="block text-xs font-semibold text-slate-700 mb-1.5">Zona / Localidad</label>
+              <input
+                id="q-zona"
+                type="text"
+                placeholder="Ej: AMBA, Llavallol, Córdoba, Interior..."
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="q-prepaga" class="block text-xs font-semibold text-slate-700 mb-1.5">Cobertura o clínica de interés (opcional)</label>
+              <input
+                id="q-prepaga"
+                type="text"
+                placeholder="Ej: Avalian, SanCor Salud, Prevención Salud o Docto Red"
+                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+              />
+            </div>
+
+            <div class="sm:col-span-2 pt-2 flex flex-col sm:flex-row items-center gap-3">
+              <button
+                type="submit"
+                class="w-full sm:flex-1 inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-sm sm:text-base px-6 py-4 shadow-sm transition-all cursor-pointer"
+              >
+                <span>Enviar consulta por WhatsApp</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <button
+                type="button"
+                id="copy-phone-btn"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm px-5 py-4 transition-colors cursor-pointer"
+              >
+                <span>Copiar teléfono: 11 2181-8649</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Mensaje de confirmación visual al copiar número -->
+          <p id="copy-feedback" class="hidden mt-3 text-center text-xs font-semibold text-emerald-700" role="status">
+            ✓ Número copiado al portapapeles: 11 2181-8649
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bloque de atención personalizada con Ana -->
+    <section class="py-14 sm:py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-7 sm:p-11 shadow-2xs">
+          <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">
+            Atención Directa · Ana · Tu Asesora
+          </p>
+
+          <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            ¿Necesitás cobertura médica?
+          </h2>
+
+          <p class="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl mx-auto">
+            Te ayudo a comparar planes de forma simple y transparente, teniendo en cuenta tu grupo familiar, edad, clínicas preferidas y presupuesto. Escribime y te respondo rápido por WhatsApp.
+          </p>
+
+          <ul class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left text-xs sm:text-sm text-slate-700">
+            <li class="bg-white rounded-2xl p-3.5 border border-slate-200/70 flex items-center gap-2.5">
+              <span class="text-emerald-600 font-bold text-base" aria-hidden="true">✓</span>
+              <span>Atención directa sin intermediarios</span>
+            </li>
+            <li class="bg-white rounded-2xl p-3.5 border border-slate-200/70 flex items-center gap-2.5">
+              <span class="text-emerald-600 font-bold text-base" aria-hidden="true">✓</span>
+              <span>Comparación clara de planes</span>
+            </li>
+            <li class="bg-white rounded-2xl p-3.5 border border-slate-200/70 flex items-center gap-2.5">
+              <span class="text-emerald-600 font-bold text-base" aria-hidden="true">✓</span>
+              <span>Respuesta rápida por WhatsApp</span>
+            </li>
+          </ul>
+
+          <div class="mt-8">
+            <a
+              href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20necesito%20cobertura%20m%C3%A9dica%20y%20quiero%20ver%20opciones%20de%20planes."
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-mensaje="Hola Ana, necesito cobertura médica y quiero ver opciones de planes."
+              class="wa-link w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-emerald-600 bg-emerald-600 hover:bg-emerald-700 hover:border-emerald-700 text-white font-bold text-sm sm:text-base px-7 py-3.5 transition-all"
+            >
+              <span>¡Hablá con Ana!</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de clínicas y sanatorios de referencia -->
+    <section id="clinicas" class="py-14 sm:py-20 bg-brand-surface border-t border-slate-200/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            Conocé las clínicas que integran nuestras coberturas
+          </h2>
+          <div class="w-16 h-0.5 bg-slate-800 mx-auto my-4 rounded-full"></div>
+          <p class="text-sm sm:text-base text-slate-600">
+            Instituciones médicas y sanatorios de referencia habitualmente consultados según el plan y la prepaga elegida.
+          </p>
+        </div>
+
+        <!-- Grilla de 10 clínicas y sanatorios -->
+        <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+          <!-- 1. Finochietto -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/0f3d38/d1fae5?text=Finochietto"
+                alt="Sanatorio Finochietto"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/0f3d38/ffffff?text=Finochietto';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">Finochietto</h3>
+          </article>
+
+          <!-- 2. H. Italiano -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/7c2d12/ffedd5?text=H.+Italiano"
+                alt="Hospital Italiano"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/7c2d12/ffffff?text=H.+Italiano';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">H. Italiano</h3>
+          </article>
+
+          <!-- 3. H. Alemán -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/1e293b/e2e8f0?text=H.+Aleman"
+                alt="Hospital Alemán"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/1e293b/ffffff?text=H.+Aleman';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">H. Alemán</h3>
+          </article>
+
+          <!-- 4. CEMIC -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/064e3b/a7f3d0?text=CEMIC"
+                alt="CEMIC"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/064e3b/ffffff?text=CEMIC';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">CEMIC</h3>
+          </article>
+
+          <!-- 5. Bazterrica -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/334155/f1f5f9?text=Bazterrica"
+                alt="Clínica Bazterrica"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/334155/ffffff?text=Bazterrica';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">Bazterrica</h3>
+          </article>
+
+          <!-- 6. S. Las Lomas -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/134e4a/ccfbf1?text=S.+Las+Lomas"
+                alt="Sanatorio Las Lomas"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/134e4a/ffffff?text=S.+Las+Lomas';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">S. Las Lomas</h3>
+          </article>
+
+          <!-- 7. S. de la Trinidad -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/1e3a8a/dbeafe?text=S.+Trinidad"
+                alt="Sanatorio de la Trinidad"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/1e3a8a/ffffff?text=S.+Trinidad';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">S. de la Trinidad</h3>
+          </article>
+
+          <!-- 8. S. Otamendi -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/312e81/e0e7ff?text=S.+Otamendi"
+                alt="Sanatorio Otamendi"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/312e81/ffffff?text=S.+Otamendi';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">S. Otamendi</h3>
+          </article>
+
+          <!-- 9. Clínica Santa Isabel -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/065f46/d1fae5?text=Santa+Isabel"
+                alt="Clínica Santa Isabel"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/065f46/ffffff?text=Santa+Isabel';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">Clínica Santa Isabel</h3>
+          </article>
+
+          <!-- 10. Clínica Bessone -->
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-2xs flex flex-col">
+            <div class="aspect-4/3 bg-slate-200 overflow-hidden">
+              <img
+                src="https://placehold.co/400x300/475569/f8fafc?text=Bessone"
+                alt="Clínica Bessone"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://placehold.co/400x300/475569/ffffff?text=Bessone';"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <h3 class="p-3 text-center font-semibold text-sm text-slate-800">Clínica Bessone</h3>
+          </article>
+        </div>
+
+        <p class="mt-6 text-center text-xs text-slate-500">
+          La disponibilidad de sanatorios y centros médicos depende del plan, la cobertura elegida y la zona geográfica.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página con datos de contacto directo -->
+  <footer id="contacto" class="bg-brand-dark text-slate-200 py-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div>
+        <p class="font-bold text-white text-base">Ana · Tu Asesora</p>
+        <p class="text-sm text-emerald-200/80 mt-1">
+          Teléfono / WhatsApp: <a href="tel:+5491121818649" class="underline hover:text-white">11 2181-8649</a>
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20quisiera%20hacer%20una%20consulta%20sobre%20coberturas%20m%C3%A9dicas."
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-mensaje="Hola Ana, quisiera hacer una consulta sobre coberturas médicas."
+          class="wa-link inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-5 py-3 transition-colors"
+        >
+          <span>Escribir por WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp para acceso inmediato -->
+  <a
+    href="https://wa.me/5491121818649?text=Hola%20Ana%2C%20quisiera%20consultar%20por%20planes%20de%20medicina%20prepaga."
+    target="_blank"
+    rel="noopener noreferrer"
+    data-wa-mensaje="Hola Ana, quisiera consultar por planes de medicina prepaga."
+    aria-label="Chatear con Ana por WhatsApp"
+    class="wa-link fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 active:bg-emerald-600 text-slate-950 shadow-xl shadow-slate-950/25 flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
+  >
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.84 11.84 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.28c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.44-4.43 9.88-9.87 9.88Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+    </svg>
+  </a>
+
+  <script>
+    /**
+     * Construye una URL válida de WhatsApp con texto codificado.
+     * @param {string} mensaje - Mensaje a enviar por WhatsApp.
+     * @returns {string} URL completa de wa.me.
+     */
+    function construirUrlWhatsApp(mensaje) {
+      const telefono = '5491121818649';
+      const textoLimpio = (mensaje || 'Hola Ana, quisiera consultar por planes de medicina prepaga.').trim();
+      return `https://wa.me/${telefono}?text=${encodeURIComponent(textoLimpio)}`;
+    }
+
+    /**
+     * Inicializa el menú hamburguesa y el cierre automático al elegir un enlace.
+     */
+    function configurarMenuMovil() {
+      try {
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconHamburger = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        if (!menuToggle || !mobileMenu || !iconHamburger || !iconClose) return;
+
+        function setMenuState(isOpen) {
+          mobileMenu.classList.toggle('hidden', !isOpen);
+          iconHamburger.classList.toggle('hidden', isOpen);
+          iconClose.classList.toggle('hidden', !isOpen);
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        menuToggle.addEventListener('click', () => {
+          const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+          setMenuState(!isExpanded);
+        });
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => setMenuState(false));
+        });
+      } catch (error) {
+        console.error('Error al configurar el menú móvil:', error);
+      }
+    }
+
+    /**
+     * Configura el formulario de consulta rápida para armar el mensaje de WhatsApp
+     * y el botón para copiar el número de teléfono sin usar alert().
+     */
+    function configurarCotizadorYCopia() {
+      try {
+        const quoteForm = document.getElementById('quote-form');
+        const copyBtn = document.getElementById('copy-phone-btn');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        if (quoteForm) {
+          quoteForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const tipo = document.getElementById('q-tipo')?.value || 'Individual';
+            const modalidad = document.getElementById('q-modalidad')?.value || 'No especificado';
+            const edades = (document.getElementById('q-edades')?.value || '').trim() || 'A consultar';
+            const zona = (document.getElementById('q-zona')?.value || '').trim() || 'A consultar';
+            const prepaga = (document.getElementById('q-prepaga')?.value || '').trim();
+
+            const lineas = [
+              'Hola Ana, quisiera cotizar una cobertura médica:',
+              `• Tipo: ${tipo}`,
+              `• Modalidad: ${modalidad}`,
+              `• Edad/es: ${edades}`,
+              `• Zona: ${zona}`,
+            ];
+
+            if (prepaga) {
+              lineas.push(`• Interés particular: ${prepaga}`);
+            }
+
+            const url = construirUrlWhatsApp(lineas.join('\n'));
+            window.open(url, '_blank', 'noopener,noreferrer');
+          });
+        }
+
+        if (copyBtn && copyFeedback) {
+          copyBtn.addEventListener('click', async () => {
+            const numeroPlano = '1121818649';
+            let copiado = false;
+
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(numeroPlano);
+                copiado = true;
+              }
+            } catch (_) {
+              copiado = false;
+            }
+
+            if (!copiado) {
+              try {
+                const tempInput = document.createElement('input');
+                tempInput.value = numeroPlano;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                copiado = true;
+              } catch (_) {
+                copiado = false;
+              }
+            }
+
+            copyFeedback.textContent = copiado
+              ? '✓ Número copiado al portapapeles: 11 2181-8649'
+              : 'Teléfono de contacto: 11 2181-8649';
+            copyFeedback.classList.remove('hidden');
+          });
+        }
+      } catch (error) {
+        console.error('Error al configurar el cotizador:', error);
+      }
+    }
+
+    /**
+     * Sincroniza los enlaces con atributo data-wa-mensaje para garantizar enlaces limpios.
+     */
+    function normalizarEnlacesWhatsApp() {
+      try {
+        const links = document.querySelectorAll('a.wa-link[data-wa-mensaje]');
+        links.forEach((link) => {
+          const mensaje = link.getAttribute('data-wa-mensaje');
+          if (mensaje) {
+            link.setAttribute('href', construirUrlWhatsApp(mensaje));
+          }
+        });
+      } catch (error) {
+        console.error('Error al normalizar enlaces de WhatsApp:', error);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      configurarMenuMovil();
+      configurarCotizadorYCopia();
+      normalizarEnlacesWhatsApp();
+    });
+  </script>
+</body>
+</html>
